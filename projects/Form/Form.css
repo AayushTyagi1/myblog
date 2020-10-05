@@ -1,0 +1,46 @@
+input[type="text"], input[type="email"],textarea{
+	border: 1px solid_dashed;
+	background-color: rgb(221,216,212);
+	width: 600px;
+	padding:.5em;
+	font-size: 1.0em;
+}
+body
+{
+	background: linear-gradient(rgba(0,0,50,0.1),rgba(0,0,50,0.1)),url(bcimg.jpg);
+	background-position: cover;
+	font-family: sans-serif;
+
+}
+.Error
+{
+	color:red;
+}
+form
+{	
+	width: 600px;
+	background: transparent;
+	border:none;
+	color: #fff;
+	font-size: 18px;
+	transition: all-4s-ease-in-out;
+}
+.title
+{
+	text-align: center;
+	color: white;
+	width:600px;
+}
+input[type=submit] {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  float: right;
+}
+a
+{
+	color:white;
+}
