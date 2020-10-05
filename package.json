@@ -20,5 +20,12 @@
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/AayushTyagi1/mgiyblog/issues"
+  },
+  "dependencies": {
+    "bootstrap": "^4.5.2",
+    "bootstrap-social": "^5.1.1"
+  },
+  "devDependencies": {
+    "font-awesome": "^4.7.0"
   }
 }

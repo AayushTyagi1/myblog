@@ -2,10 +2,16 @@
   background-color: #0b0c10;
   backface-visibility: hidden;
 }
-.navbar {
-  color: violet;
+.bg-black {
+  color: #0b0c10;
+  background-color: #0b0c10;
 }
-
+i {
+  background-color: #45a29e;
+  border-radius: 50%;
+  padding: 10px;
+  color: #ffffff;
+}
 body {
   background: #333;
 }
@@ -18,7 +24,10 @@ h3 {
   font-size: 2em;
   color: #66fcf1;
 }
-
+h1,
+p {
+  color: white;
+}
 span {
   border-right: 0.05em solid;
   animation: caret 1s steps(1) infinite;
