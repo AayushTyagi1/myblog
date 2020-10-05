@@ -1,3 +1,27 @@
-.nav-item {
-  align-self: left;
+.jumbotron {
+  background-color: rgb(3, 27, 27);
+  backface-visibility: hidden;
+}
+body {
+  background: #333;
+}
+
+h2 {
+  font-size: 2em;
+  color: white;
+}
+h3 {
+  font-size: 2em;
+  color: white;
+}
+
+span {
+  border-right: 0.05em solid;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    border-color: transparent;
+  }
 }
