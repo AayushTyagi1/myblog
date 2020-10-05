@@ -1,18 +1,22 @@
 .jumbotron {
-  background-color: rgb(3, 27, 27);
+  background-color: #0b0c10;
   backface-visibility: hidden;
 }
+.navbar {
+  color: violet;
+}
+
 body {
   background: #333;
 }
 
 h2 {
   font-size: 2em;
-  color: white;
+  color: rgb(182, 182, 182);
 }
 h3 {
   font-size: 2em;
-  color: white;
+  color: #66fcf1;
 }
 
 span {
