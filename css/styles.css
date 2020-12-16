@@ -28,7 +28,7 @@ h1,
 p {
   color: white;
 }
-span {
+#textline {
   border-right: 0.05em solid;
   animation: caret 1s steps(1) infinite;
 }

@@ -14,7 +14,8 @@ document.addEventListener("DOMContentLoaded", function (event) {
     if (i < text.length) {
       // add next character to h1
       document.querySelector("h2").innerHTML =
-        text.substring(0, i + 1) + '<span aria-hidden="true"></span>';
+        text.substring(0, i + 1) +
+        '<span id="textline" aria-hidden="true"></span>';
 
       // wait for a while and call this function again for next character
       setTimeout(function () {
