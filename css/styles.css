@@ -54,3 +54,6 @@ footer {
   text-align: start;
   background-color: black;
 }
+download {
+  align-items: flex-end;
+}
