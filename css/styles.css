@@ -63,3 +63,7 @@ download {
   margin: 10px;
   padding: 20px;
 }
+.img-responsive {
+  height: 50%;
+  widows: 60%;
+}
