@@ -71,3 +71,7 @@ download {
   height: 30%;
   widows: 20%;
 }
+cards {
+  background-color: white;
+  color: white;
+}
