@@ -1,0 +1,52 @@
+* {
+  padding: 0px;
+  margin: 0px;
+}
+body {
+  padding-top: 100px;
+}
+nav {
+  top: 0;
+}
+
+#right {
+  position: absolute;
+  float: right;
+  right: 10px;
+  padding: 10px;
+  margin-left: 100px;
+}
+
+.bg-black {
+  color: #0b0c10;
+  background-color: #0b0c10;
+}
+.border {
+  width: 1000px;
+  height: 1200px;
+  border: 1px solid black;
+  margin: 10px auto;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+}
+
+p {
+  margin-left: 4.5em;
+}
+
+.grayBor {
+  width: 100;
+  padding: 4px;
+  margin: 0em 4em 0em 4em;
+  background-color: rgb(200, 200, 200);
+}
+.line {
+  margin: 0.5em 7em 0em 4em;
+}
+
+table {
+  width: 560px;
+}
+th {
+  text-align: left;
+}
