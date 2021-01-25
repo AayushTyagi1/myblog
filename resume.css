@@ -4,6 +4,7 @@
 }
 body {
   padding-top: 100px;
+  background: #333;
 }
 nav {
   top: 0;
@@ -22,8 +23,9 @@ nav {
   background-color: #0b0c10;
 }
 .border {
+  background-color: white;
   width: 1000px;
-  height: 1200px;
+  height: 1700px;
   border: 1px solid black;
   margin: 10px auto;
   font-family: "Times New Roman", Times, serif;
