@@ -2,14 +2,14 @@
   "name": "aayush_blog",
   "version": "1.0.0",
   "description": "This is for CV representation",
-  "homepage": "https://AayushTyagi1.github.io/AayushTyagi1/myblog#readme",
+  "homepage": "https://AayushTyagi1.github.io/AayushTyagi1/myblog.github.io",
   "main": "index.html",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AayushTyagi1/myblog.git"
+    "url": "git+https://github.com/AayushTyagi1/myblog.github.io.git"
   },
   "keywords": [
     "CV",
