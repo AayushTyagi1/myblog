@@ -35,6 +35,10 @@ nav {
 p {
   margin-left: 4.5em;
 }
+footer {
+  color: white;
+  background-color: black;
+}
 
 .grayBor {
   width: 100;
