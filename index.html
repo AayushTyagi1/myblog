@@ -310,6 +310,14 @@ const VIS={
 };
 
 const QA=[
+ {id:'greet',
+  k:['hi','hii','hey','hello','yo','hiya','howdy','sup','greetings','good morning','good afternoon','good evening','how are you','how is it going','how are things','whats up','what is up','anyone there','you there'],
+  a:"Hey — glad you stopped by.\n\nI'm **Aayush**, a Software Engineer II at Couchbase. Ask me anything about the work, or tap one of the buttons below for the questions I get most."},
+
+ {id:'thanks',
+  k:['thanks','thank you','thankyou','thx','cheers','appreciate it','nice','cool','awesome','great','bye','goodbye','see you','later','ok','okay'],
+  a:"Any time.\n\nIf you want to pick up the thread properly, **tyagiaayush5@gmail.com** reaches me directly."},
+
  {id:'me', v:'timeline',
   k:['who are you','about you','yourself','introduce','what do you do','what you do','do you do','your role','your job','work on','working on','day to day','summary','background','bio','hello','hey'],
   a:"I'm a Software Engineer II at Couchbase in Bengaluru, about four years in. I work at the boundary between a database and everything that wants to talk to it — connectors, developer tooling, and lately the AI interfaces built on top.\n\nMost of my time goes to the **Couchbase MCP Server**, which I took from prototype to 1.0 GA and Enterprise Edition."},
@@ -401,7 +409,7 @@ function best(q){
     let sc=0;
     for(const key of item.k){
       const kn=norm(key);
-      if(kn.includes(' ')){ if(qn.includes(kn)) sc+=4; }
+      if(kn.includes(' ')){ if(qn.includes(' '+kn+' ')) sc+=4; }
       else for(const t of toks){
         if(t===kn) sc+=3;
         else if(t.length>4&&kn.length>4&&(t.startsWith(kn)||kn.startsWith(t))) sc+=1;
