@@ -1,146 +1,356 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a2e,50:16213e,100:EA2328&height=200&section=header&text=Aayush%20Tyagi&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Software%20Engineer%20at%20Couchbase&descAlignY=56&descSize=18" width="100%" />
- 
-<p align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&duration=3200&pause=900&color=EA2328&center=true&vCenter=true&width=620&lines=Connectors%2C+integrations+%26+developer+tooling;AI+interfaces+on+top+of+a+distributed+database;MCP+Server+%E2%80%94+12%2C000%2B+Docker+pulls" alt="Typing SVG" />
-  </a>
-</p>
- 
-<p align="center">
-  <a href="https://linkedin.com/in/aayush-tyagi-32a527190"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://www.leetcode.com/aayush_tyagi"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" /></a>
-  <a href="https://github.com/AayushTyagi1"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-</p>
- 
-<p align="center">
-  Four years building the integration layer around a distributed database — the connectors that move data in,<br/>
-  the tooling developers use to work with it, and the AI interfaces now being built on top.
-</p>
- 
-<img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%" />
- 
-## 🤖 AI &amp; LLM Integration
- 
-### [Couchbase MCP Server](https://github.com/couchbase-ecosystem/mcp-server-couchbase)
- 
-<p>
-  <img src="https://img.shields.io/pypi/dm/couchbase-mcp-server?style=flat-square&logo=pypi&logoColor=white&label=PyPI%20installs%2Fmonth&color=3775A9" />
-  <img src="https://img.shields.io/docker/pulls/couchbaseecosystem/mcp-server-couchbase?style=flat-square&logo=docker&logoColor=white&label=Docker%20pulls&color=2496ED" />
-  <img src="https://img.shields.io/badge/tools-65-EA2328?style=flat-square" />
-  <img src="https://img.shields.io/badge/status-1.0%20GA%20%2B%20Enterprise-success?style=flat-square" />
-</p>
- 
-The official bridge that lets AI assistants work directly with Couchbase. Owned from early prototype through 1.0 GA and Enterprise Edition across five public releases — OAuth 2.0 remote authentication, deny-by-default read-only mode, per-tool disabling, middleware-based observability. Published to PyPI, Docker Hub and the public MCP Registry with the release automated end to end.
- 
-### LLM Accuracy Testing Framework
- 
-Validates tool-call correctness against a live cluster. Unit and integration tests confirm a tool works when called correctly; this confirms the model calls the **right** tool with the **right** arguments — the failure mode neither layer catches.
- 
-### Couchbase Assistant &nbsp;·&nbsp; Retrieval &amp; RAG
- 
-LLM-backed Slack agent answering product and troubleshooting questions in-channel, built on Couchbase Vector Search integrated into Spring AI. Also integrated Haystack for retrieval pipelines and built a Chat-with-PDF reference app covering ingestion, embedding and semantic search.
- 
-<img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%" />
- 
-## 🔌 Data Integration &amp; Infrastructure
- 
-<table>
-<tr>
-<td width="50%" valign="top">
- 
-**Ingestion pipelines**
- 
-Moving data from **MongoDB**, **DynamoDB** and **Hugging Face** into Couchbase, with schema mapping and validation between source and target models.
- 
-</td>
-<td width="50%" valign="top">
- 
-**Couchbase Edge Server**
- 
-Lightweight server for resource-constrained edge environments with cloud-to-edge sync, plus an offline-first reference application.
- 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
- 
-**Infrastructure as code**
- 
-AWS provisioning in **Terraform** — reusable modules, S3/DynamoDB remote state with locking, GitHub Actions running plan on PR and apply on merge via **OIDC** rather than static credentials.
- 
-</td>
-<td width="50%" valign="top">
- 
-**Security hardening**
- 
-Mitigated SQL injection through query concatenation, an RBAC bypass via GRANT/REVOKE, and CI/CD supply-chain exposure.
- 
-</td>
-</tr>
-</table>
- 
-<img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%" />
- 
-## 🛠️ Developer Tooling
- 
-### [Couchbase Server VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Couchbase.vscode-couchbase)
- 
-<p>
-  <img src="https://img.shields.io/visual-studio-marketplace/i/Couchbase.vscode-couchbase?style=flat-square&logo=visualstudiocode&logoColor=white&label=installs&color=007ACC" />
-  <img src="https://img.shields.io/visual-studio-marketplace/v/Couchbase.vscode-couchbase?style=flat-square&logo=visualstudiocode&logoColor=white&color=007ACC" />
-</p>
- 
-Built from scratch — cluster connection, bucket/scope/collection management, Query Workbench, Query Notebook, Full Text Search, with a version-pinned MCP Server embedded. Also automated the release pipeline across PyPI, Docker and the MCP Registry, and fixed the Windows and macOS CI builds, turning a manual multi-step publish into a repeatable workflow.
- 
-<img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%" />
- 
-## 🧰 Stack
- 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/Couchbase-EA2328?style=for-the-badge&logo=couchbase&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/DynamoDB-4053D6?style=for-the-badge&logo=amazondynamodb&logoColor=white" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" />
-  <img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=anthropic&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vector%20Search-FF6F00?style=for-the-badge&logo=elasticsearch&logoColor=white" />
-  <img src="https://img.shields.io/badge/OAuth%202.0-EB5424?style=for-the-badge&logo=auth0&logoColor=white" />
-</p>
- 
-<img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%" />
- 
-## 📄 Research
- 
-| Paper | Venue | Year |
-|---|---|---|
-| [Modeling the Directions and Volume of Trade Flows in Global Crises](https://doi.org/10.1007/s40031-021-00560-2) | Springer | 2021 |
-| [Performance Analysis of Imputation Methods on Air Quality Dataset](https://doi.org/10.1201/9781003167488) | SMARTCOM | 2020 |
- 
-**Earlier** — At **Kickdrum** (2022): a multi-tenant hotel booking engine handling real-time rate, availability and reservation updates with per-tenant customization, and a configurable dashboard turning advertising campaign data into revenue reports.
- 
-<img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%" />
- 
-## 📊 GitHub
- 
-<p align="center">
-  <img width="48%" src="https://github-readme-stats.vercel.app/api?username=AayushTyagi1&show_icons=true&count_private=true&hide_border=true&theme=tokyonight&title_color=EA2328&icon_color=EA2328" />
-  <img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs?username=AayushTyagi1&layout=compact&hide_border=true&theme=tokyonight&title_color=EA2328" />
-</p>
- 
-<p align="center">
-  <img width="88%" src="https://github-readme-activity-graph.vercel.app/graph?username=AayushTyagi1&theme=tokyo-night&hide_border=true&area=true&color=EA2328&line=EA2328&point=ffffff" />
-</p>
- 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:EA2328,50:16213e,100:1a1a2e&height=120&section=footer" width="100%" />
- 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box}*{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}</style>
+<title>Aayush Tyagi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal portfolio site for Aayush Tyagi, a software engineer at Couchbase who builds database connectors, integrations and developer tooling. Dark editorial layout with a portrait photo, a scrolling skills marquee, all-caps section headings, selected work, experience and research. The hero holds an AI chat where visitors ask questions about him and get answers with illustrated cards. Also known as a developer portfolio or personal site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: editorial single column — split hero (portrait + identity), chat as the hero's main action, then all-caps section bands */
+:root{
+  --bg:#FAF9F6; --surface:#FFF; --surface-2:#F2F0EB; --fg:#141417; --muted:#6B6B75; --line:#E6E3DD;
+  --accent:#D7262B; --accent-soft:rgba(215,38,43,.08); --accent-line:rgba(215,38,43,.3);
+  --shadow:0 1px 2px rgba(20,20,26,.04),0 12px 32px rgba(20,20,26,.06);
+  --display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --body:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --g:max(18px,env(safe-area-inset-left,0px)); --gr:max(18px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A0B0D; --surface:#121317; --surface-2:#17181D; --fg:#EDEDF0; --muted:#8A8A95; --line:#222328;
+  --accent:#FF5257; --accent-soft:rgba(255,82,87,.1); --accent-line:rgba(255,82,87,.32);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 40px rgba(0,0,0,.4); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0A0B0D; --surface:#121317; --surface-2:#17181D; --fg:#EDEDF0; --muted:#8A8A95; --line:#222328;
+  --accent:#FF5257; --accent-soft:rgba(255,82,87,.1); --accent-line:rgba(255,82,87,.32);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 40px rgba(0,0,0,.4); color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.025em}
+a{color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eye{font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);font-weight:500}
+
+/* hero */
+.hero{padding-block:clamp(26px,5vw,48px) clamp(26px,5vw,44px)}
+.split{display:grid;grid-template-columns:340px 1fr;gap:clamp(22px,4vw,46px);align-items:center}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:24px}}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);aspect-ratio:3/4;box-shadow:var(--shadow)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.8,.3,1)}
+.shot:hover img{transform:scale(1.07)}
+.shot::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(175deg,transparent 68%,rgba(6,7,9,.55));pointer-events:none}
+.shot .tag{position:absolute;left:11px;bottom:11px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:rgba(8,9,11,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:4px 10px}
+@media(max-width:760px){.shot{max-width:280px}}
+.avail{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:5px 12px}
+.avail i{width:6px;height:6px;border-radius:50%;background:#2CBF6C;animation:bl 2.2s ease-in-out infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(2.5rem,8vw,4.3rem);line-height:.96;font-weight:700;margin-block:16px 0}
+.sub{color:var(--muted);max-width:45ch;margin-top:16px;font-size:clamp(15px,2.2vw,16.5px)}
+.sub em{color:var(--fg);font-style:normal;font-weight:500}
+.socs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.lnk{font-family:var(--mono);font-size:12px;padding:8px 14px;border:1px solid var(--line);border-radius:7px;text-decoration:none;background:var(--surface);transition:transform .18s,border-color .18s}
+.lnk:hover{transform:translateY(-2px);border-color:var(--accent-line)}
+
+/* chat */
+.chatbox{margin-top:clamp(26px,5vw,42px);border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.chead{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.chead .d{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:bl 2.2s ease-in-out infinite}
+.chead .t{font-family:var(--display);font-weight:600;font-size:14px}
+.chead .m{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto}
+.clog{max-height:0;overflow-y:auto;transition:max-height .45s cubic-bezier(.2,.8,.3,1);padding:0 16px}
+.clog.on{max-height:390px;padding-block:16px}
+.m-row{margin-bottom:15px}
+.m-row:last-child{margin-bottom:0}
+.me{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:7px}
+.ai{font-size:14.6px;line-height:1.65}
+.ai p{margin:0 0 9px}.ai p:last-child{margin-bottom:0}
+.ai strong{font-weight:600;color:var(--accent)}
+.dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--muted);margin-right:4px;animation:bob 1.3s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.16s}.dots span:nth-child(3){animation-delay:.32s}
+@keyframes bob{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.vis{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2);animation:up .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vis svg{display:block;width:100%;height:auto}
+.vbody{padding:13px 14px}
+.vt{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vstat{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:10px 11px}
+.vn{font-family:var(--display);font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums;line-height:1}
+.vl{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:5px;line-height:1.4}
+.bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;animation:gr 1s cubic-bezier(.2,.8,.3,1)}
+@keyframes gr{from{width:0}}
+.cin{display:flex;gap:9px;padding:13px 14px;border-top:1px solid var(--line);align-items:flex-end}
+.cin textarea{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--fg);font-family:var(--body);font-size:14.5px;resize:none;max-height:92px;line-height:1.5}
+.cin textarea:focus{outline:2px solid var(--accent-line);outline-offset:1px}
+@media(max-width:620px){.chead .m{display:none}.cin textarea{min-height:58px}}
+.go{background:var(--accent);border:none;color:#fff;border-radius:10px;width:42px;height:42px;cursor:pointer;flex-shrink:0;display:grid;place-items:center;transition:transform .17s}
+.go:hover{transform:scale(1.07)}.go:disabled{opacity:.4;cursor:default;transform:none}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 14px}
+.cp{font-family:var(--mono);font-size:11.5px;padding:7px 13px;border-radius:20px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;transition:all .17s}
+.cp:hover{border-color:var(--accent-line);color:var(--accent);transform:translateY(-1px)}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding-block:14px;margin-top:clamp(34px,6vw,58px);display:flex;gap:0}
+.mqt{display:flex;gap:34px;padding-right:34px;flex-shrink:0;animation:sl 34s linear infinite;white-space:nowrap}
+@keyframes sl{to{transform:translateX(-100%)}}
+.mqt b{font-family:var(--display);font-weight:600;font-size:clamp(1rem,2.6vw,1.35rem);letter-spacing:-.02em;color:var(--muted)}
+.mqt i{color:var(--accent);font-style:normal}
+
+/* metrics on a project */
+.mets{display:flex;gap:clamp(16px,3vw,30px);flex-wrap:wrap;margin-top:15px;padding-top:14px;border-top:1px dashed var(--line)}
+.met b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,2.6vw,1.4rem);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1}
+.met span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* ---- motion ---- */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:99;will-change:transform}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.13;will-change:transform}
+.glow i:nth-child(1){width:48vw;height:48vw;background:var(--accent);top:-16vw;right:-12vw;animation:fl1 24s ease-in-out infinite}
+.glow i:nth-child(2){width:40vw;height:40vw;background:#4A6CFF;top:46vh;left:-14vw;animation:fl2 31s ease-in-out infinite}
+@keyframes fl1{50%{transform:translate(-9vw,11vh) scale(1.18)}}
+@keyframes fl2{50%{transform:translate(11vw,-13vh) scale(1.12)}}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.w>span{display:inline-block;transform:translateY(108%);transition:transform 1.05s cubic-bezier(.19,1,.22,1) var(--d,0s)}
+body.ready .w>span{transform:none}
+.en{opacity:0;transform:translateY(20px);filter:blur(5px)}
+body.ready .en{opacity:1;transform:none;filter:none;transition:opacity .9s cubic-bezier(.2,.8,.3,1) var(--d,0s),transform .9s cubic-bezier(.19,1,.22,1) var(--d,0s),filter .9s var(--d,0s)}
+body.anim .shot{clip-path:inset(0 0 100% 0)}
+body.ready .shot{clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1) .1s}
+body.anim .sh h2{clip-path:inset(0 102% 0 0)}
+body.anim .rv.in .sh h2{clip-path:inset(0 -2% 0 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1) .1s}
+body.anim .item,body.anim .srow,body.anim .mq .mqt{opacity:0}
+body.anim .item,body.anim .srow{transform:translateY(20px)}
+body.anim .rv.in .item,body.anim .rv.in .srow{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.8,.3,1),transform .75s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--i,0)*.085s + .18s)}
+body.ready .mq .mqt{opacity:1;transition:opacity 1s .9s}
+.item::before{content:"";position:absolute;left:-1px;top:0;width:2px;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:50% 0;transition:transform .45s cubic-bezier(.19,1,.22,1)}
+.item:hover::before{transform:scaleY(1)}
+.lnk,.cp{will-change:transform}
+.go svg{transition:transform .3s cubic-bezier(.19,1,.22,1)}
+.go:hover svg{transform:translateX(3px)}
+
+/* sections */
+section{padding-block:clamp(46px,8vw,78px)}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(1.5rem,5vw,2.4rem);font-weight:700;text-transform:uppercase;letter-spacing:-.03em}
+.sh .r{flex:1;height:1px;background:var(--line);min-width:26px}
+.item{position:relative;display:grid;grid-template-columns:1fr auto;gap:14px 22px;padding-block:22px;border-top:1px solid var(--line);align-items:start;transition:padding-left .25s}
+.item:hover{padding-left:9px}
+.item h3{font-size:clamp(1.05rem,2.8vw,1.28rem);font-weight:600;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.item p{color:var(--muted);margin:9px 0 0;font-size:14.6px;max-width:62ch}
+.item .k{color:var(--fg);font-weight:500}
+.when{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;padding-top:5px}
+@media(max-width:620px){.item{grid-template-columns:1fr}.when{padding-top:0}}
+.pill{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:5px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.tg{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.srow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
+.srow .lb{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);width:92px;flex-shrink:0}
+@media(max-width:520px){.srow .lb{width:100%}}
+.cta{font-family:var(--display);font-size:clamp(1.8rem,7vw,3.4rem);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding-block:clamp(46px,8vw,72px) 44px}
+body.anim .rv{opacity:0;transform:translateY(16px)}
+body.anim .rv.in{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.2,.8,.3,1),transform .62s cubic-bezier(.2,.8,.3,1)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}body.anim .rv{opacity:1;transform:none}.mqt{animation:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+<header class="hero wrap">
+  <div class="split">
+    <div class="shot" tabindex="0"><img src="desk.jpg" alt="Aayush Tyagi at his desk" width="960" height="1287"><span class="tag mono">Bengaluru, IN</span></div>
+    <div>
+      <span class="avail en" style="--d:.5s"><i></i>Open to conversations</span>
+      <h1><span class="w"><span>Aayush</span></span><br><span class="w"><span style="--d:.1s">Tyagi</span></span></h1>
+      <p class="sub en" style="--d:.62s">Software Engineer at Couchbase. I work at the boundary between a database and the systems that want to talk to it — <em>connectors, developer tooling, and the AI interfaces built on top.</em></p>
+      <div class="socs en" style="--d:.72s">
+        <a class="lnk" href="https://linkedin.com/in/aayush-tyagi-32a527190" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="lnk" href="https://github.com/AayushTyagi1" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="lnk" href="https://www.leetcode.com/aayush_tyagi" target="_blank" rel="noopener">LeetCode ↗</a>
+        <button class="lnk" id="cpy" type="button">tyagiaayush5@gmail.com</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chatbox en" style="--d:.84s">
+    <div class="chead"><span class="d"></span><span class="t">Ask about my work</span><span class="m" id="cstat">Answers from my actual background</span></div>
+    <div class="clog" id="log"></div>
+    <div class="cin">
+      <textarea id="q" rows="1" placeholder="Ask me anything…" aria-label="Ask a question"></textarea>
+      <button class="go" id="go" aria-label="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mqt" id="mq1"></div><div class="mqt" id="mq2"></div></div>
+
+
+<main>
+<section class="wrap rv"><div class="sh"><span class="eye">01</span><h2>Selected Work</h2><span class="r"></span></div>
+  <div class="item"><div><h3>Couchbase MCP Server <span class="pill">1.0 GA + Enterprise</span></h3>
+    <p>The official bridge that lets AI assistants work directly with Couchbase. Owned from early prototype through GA across <span class="k">five public releases and 65 tools</span> — OAuth 2.0 remote auth, deny-by-default read-only mode, per-tool disabling, middleware observability. Published to PyPI, Docker Hub and the public MCP Registry with the release automated end to end.</p>
+    <div class="tags"><span class="tg">Python</span><span class="tg">FastMCP</span><span class="tg">OAuth 2.0</span><span class="tg">Docker</span></div><div class="mets"><div class="met"><b data-to="12000" data-suf="+">12,000+</b><span>Docker pulls</span></div><div class="met"><b data-to="1200" data-suf="+/mo">1,200+/mo</b><span>PyPI installs</span></div><div class="met"><b data-to="65">65</b><span>Tools</span></div><div class="met"><b data-to="5">5</b><span>Releases</span></div></div></div><div class="when">2025 →</div></div>
+  <div class="item"><div><h3>LLM Accuracy Testing</h3>
+    <p>Unit and integration tests confirm a tool works when called correctly. This confirms the model calls the <span class="k">right tool with the right arguments</span> against a live cluster — the failure mode neither layer catches.</p></div><div class="when">2025</div></div>
+  <div class="item"><div><h3>VS Code Extension</h3>
+    <p>Built from scratch — cluster connection, Query Workbench, Query Notebook, Full Text Search, with a <span class="k">version-pinned MCP Server embedded</span> so an upstream release can't change an installed extension's tool surface.</p>
+    <div class="tags"><span class="tg">TypeScript</span><span class="tg">VS Code API</span><span class="tg">CI/CD</span></div><div class="mets"><div class="met"><b data-to="4455">4,455</b><span>Marketplace installs</span></div><div class="met"><b>3.x</b><span>MCP Server embedded</span></div></div></div><div class="when">2023 →</div></div>
+  <div class="item"><div><h3>Couchbase Assistant</h3>
+    <p>LLM-backed Slack agent answering product and troubleshooting questions in-channel, built on <span class="k">Vector Search integrated into Spring AI</span>.</p></div><div class="when">2025</div></div>
+  <div class="item"><div><h3>Edge Server &amp; Ingestion Pipelines</h3>
+    <p>Lightweight server for resource-constrained edge environments with cloud-to-edge sync. Plus pipelines moving data from <span class="k">MongoDB, DynamoDB and Hugging Face</span> into Couchbase with schema mapping and validation.</p></div><div class="when">2023 →</div></div>
+</section>
+
+<section class="wrap rv"><div class="sh"><span class="eye">02</span><h2>Experience</h2><span class="r"></span></div>
+  <div class="item"><div><h3>Software Engineer II — Couchbase</h3><p>MCP Server, Edge Server, Couchbase Assistant, security hardening, and AWS infrastructure in Terraform with GitHub Actions running plan on PR and apply on merge via OIDC.</p></div><div class="when">Feb 2025 — Present</div></div>
+  <div class="item"><div><h3>Software Engineer I — Couchbase</h3><p>VS Code extension from scratch, ingestion pipelines, Capella Eventing and Query Workbench, Module Federation for shared micro-frontend components.</p></div><div class="when">Jan 2023 — Jan 2025</div></div>
+  <div class="item"><div><h3>Software Developer — Kickdrum</h3><p>Multi-tenant hotel booking engine with real-time rates, availability and reservation updates. Advertising analytics dashboard.</p></div><div class="when">Jan 2022 — Nov 2022</div></div>
+  <div class="item"><div><h3>B.Tech, Computer Science</h3><p>CGPA 9.6 / 10</p></div><div class="when">2018 — 2022</div></div>
+</section>
+
+<section class="wrap rv"><div class="sh"><span class="eye">03</span><h2>Toolkit</h2><span class="r"></span></div>
+  <div class="srow"><span class="lb">Languages</span><span class="tg">Python</span><span class="tg">Java</span><span class="tg">TypeScript</span></div>
+  <div class="srow"><span class="lb">Data</span><span class="tg">Couchbase</span><span class="tg">MongoDB</span><span class="tg">DynamoDB</span><span class="tg">Vector Search</span></div>
+  <div class="srow"><span class="lb">Infra</span><span class="tg">AWS</span><span class="tg">Terraform</span><span class="tg">Docker</span><span class="tg">GitHub Actions</span></div>
+  <div class="srow"><span class="lb">AI</span><span class="tg">MCP</span><span class="tg">FastMCP</span><span class="tg">Spring AI</span><span class="tg">Haystack</span></div>
+</section>
+
+<section class="wrap rv"><div class="sh"><span class="eye">04</span><h2>Research</h2><span class="r"></span></div>
+  <div class="item"><div><h3><a href="https://doi.org/10.1007/s40031-021-00560-2" target="_blank" rel="noopener" style="text-decoration:none;border-bottom:1px solid var(--accent-line)">Modeling the Directions and Volume of Trade Flows in Global Crises ↗</a></h3></div><div class="when">Springer · 2021</div></div>
+  <div class="item"><div><h3><a href="https://doi.org/10.1201/9781003167488" target="_blank" rel="noopener" style="text-decoration:none;border-bottom:1px solid var(--accent-line)">Performance Analysis of Imputation Methods on Air Quality Dataset ↗</a></h3></div><div class="when">SMARTCOM · 2020</div></div>
+</section>
+</main>
+
+<footer class="wrap rv"><span class="eye">05 — Contact</span>
+  <h2 class="cta" style="margin-top:16px">Let's build<br>something</h2>
+  <p style="color:var(--muted);margin:20px 0 0;max-width:42ch">Open to conversations about connectors, real-time data infrastructure and integration work.</p>
+  <div class="socs" style="margin-top:24px">
+    <a class="lnk" href="https://linkedin.com/in/aayush-tyagi-32a527190" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="lnk" href="https://github.com/AayushTyagi1" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="lnk" id="cpy2" type="button">tyagiaayush5@gmail.com</button>
+  </div>
+</footer>
+
+<script>
+const $=i=>document.getElementById(i);
+document.body.classList.add('anim');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+document.querySelectorAll('section,footer').forEach(sec=>sec.querySelectorAll('.item,.srow').forEach((el,i)=>el.style.setProperty('--i',i)));
+(function(){const bar=$('prog');let t=false;
+  const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')';t=false;};
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
+if(!RM&&matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.lnk,.cp').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+      el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22).toFixed(2)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(2)+'px)';});
+    el.addEventListener('pointerleave',()=>{el.style.transform='';});});
+}
+
+/* marquee */
+(function(){const t=['Connectors','Integrations','MCP','OAuth 2.0','Distributed Data','Developer Tooling','Terraform','Vector Search','Python','TypeScript'];
+const h=t.map(s=>'<b>'+s+'</b><i>✦</i>').join('');$('mq1').innerHTML=h;$('mq2').innerHTML=h;})();
+
+/* reveal + counters */
+(function(){
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1,rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const ci=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;ci.unobserve(el);
+    const to=+el.dataset.to,sf=el.dataset.suf||'';let s=null;
+    const go=t=>{if(!s)s=t;const p=Math.min((t-s)/1150,1),e2=1-Math.pow(1-p,3);
+      el.textContent=Math.round(to*e2).toLocaleString('en-US')+sf;if(p<1)requestAnimationFrame(go);};
+    requestAnimationFrame(go);}),{threshold:.5});
+  document.querySelectorAll('[data-to]').forEach(el=>ci.observe(el));
+  const bi=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('go');bi.unobserve(x.target);}}),{threshold:.3});
+  document.querySelectorAll('.btr i').forEach(el=>bi.observe(el));
+})();
+
+/* copy email */
+['cpy','cpy2'].forEach(id=>{const b=$(id);if(!b)return;b.addEventListener('click',function(){
+  const o=this.textContent,t=this;
+  (navigator.clipboard?navigator.clipboard.writeText(o):Promise.reject())
+    .then(()=>{t.textContent='Copied ✓';setTimeout(()=>t.textContent=o,1500);})
+    .catch(()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);});});});
+
+/* chat */
+
+const VIS={
+ mcp:()=>`<svg viewBox="0 0 400 118" role="img" aria-label="AI client to MCP Server to Couchbase"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0l7 3.5L0 7z" fill="var(--accent)"/></marker></defs>
+  <rect x="12" y="38" width="94" height="42" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="59" y="56" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--fg)">AI client</text><text x="59" y="69" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--muted)">Claude · Cursor</text>
+  <rect x="151" y="30" width="98" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="200" y="52" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--accent)" font-weight="600">MCP Server</text><text x="200" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--muted)">65 tools · OAuth</text><text x="200" y="78" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--muted)">RBAC · tracing</text>
+  <rect x="294" y="38" width="94" height="42" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="341" y="56" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--fg)">Couchbase</text><text x="341" y="69" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--muted)">cluster</text>
+  <line x1="108" y1="59" x2="145" y2="59" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ah)"><animate attributeName="stroke-dasharray" values="0 40;40 0" dur="1.6s" repeatCount="indefinite"/></line>
+  <line x1="251" y1="59" x2="288" y2="59" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ah)"><animate attributeName="stroke-dasharray" values="0 40;40 0" dur="1.6s" begin="0.35s" repeatCount="indefinite"/></line>
+  <text x="200" y="18" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="var(--muted)">prototype → 1.0 GA → Enterprise · 5 releases</text></svg>`,
+ stats:()=>`<div class="vbody"><div class="vt">Shipped</div><div class="vgrid">
+  <div class="vstat"><div class="vn">12,000+</div><div class="vl">Docker pulls</div><div class="bar"><i style="width:100%"></i></div></div>
+  <div class="vstat"><div class="vn">4,455</div><div class="vl">VS Code installs</div><div class="bar"><i style="width:38%"></i></div></div>
+  <div class="vstat"><div class="vn">1,200+</div><div class="vl">PyPI / month</div><div class="bar"><i style="width:22%"></i></div></div>
+  <div class="vstat"><div class="vn">65</div><div class="vl">MCP tools</div><div class="bar"><i style="width:14%"></i></div></div></div></div>`,
+ security:()=>`<div class="vbody"><div class="vt">Attack classes mitigated</div>${[['SQL injection','query concatenation'],['RBAC bypass','GRANT / REVOKE escalation'],['Supply chain','CI/CD exposure']].map(([a,b])=>`<div style="display:flex;gap:9px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)"><span style="color:var(--accent);font-family:var(--mono);font-size:11px">✓</span><span style="font-size:13px;font-weight:500">${a}</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto;text-align:right">${b}</span></div>`).join('')}</div>`,
+ timeline:()=>`<div class="vbody"><div class="vt">Path</div>${[['SWE II · Couchbase','Feb 2025 →'],['SWE I · Couchbase','Jan 2023 – Jan 2025'],['Kickdrum','Jan 2022 – Nov 2022'],['B.Tech CSE · 9.6','2018 – 2022']].map((r,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="width:9px;height:9px;border-radius:50%;border:2px solid ${i?'var(--line)':'var(--accent)'};flex-shrink:0"></span><span style="font-size:13px;font-weight:${i?400:600}">${r[0]}</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto">${r[1]}</span></div>`).join('')}</div>`,
+ stack:()=>`<div class="vbody"><div class="vt">Stack</div>${[['Languages',['Python','Java','TypeScript']],['Data',['Couchbase','MongoDB','DynamoDB']],['Infra',['AWS','Terraform','Docker']],['AI',['MCP','Spring AI','Haystack']]].map(([l,t])=>`<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:7px"><span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:66px">${l}</span>${t.map(s=>`<span class="tg">${s}</span>`).join('')}</div>`).join('')}</div>`,
+ papers:()=>`<div class="vbody"><div class="vt">Publications</div><div style="padding:7px 0"><div style="font-size:12.5px;font-weight:500;line-height:1.45">Modeling the Directions and Volume of Trade Flows in Global Crises</div><div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px">Springer · 2021</div></div><div style="padding:7px 0;border-top:1px solid var(--line)"><div style="font-size:12.5px;font-weight:500;line-height:1.45">Performance Analysis of Imputation Methods on Air Quality Dataset</div><div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px">SMARTCOM · 2020</div></div></div>`,
+ vscode:()=>`<svg viewBox="0 0 400 108" role="img" aria-label="VS Code extension"><rect x="14" y="14" width="372" height="80" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="14" y="14" width="372" height="20" rx="8" fill="var(--surface-2)"/><rect x="14" y="26" width="372" height="8" fill="var(--surface-2)"/><circle cx="28" cy="24" r="3.2" fill="var(--accent)" opacity=".7"/><circle cx="39" cy="24" r="3.2" fill="var(--line)"/><circle cx="50" cy="24" r="3.2" fill="var(--line)"/><rect x="22" y="42" width="84" height="44" rx="5" fill="var(--surface-2)"/>${['Buckets','Scopes','Collections'].map((t,i)=>`<text x="30" y="${55+i*13}" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--muted)">▸ ${t}</text>`).join('')}<text x="118" y="54" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="var(--accent)">SELECT * FROM \`travel\`</text><text x="118" y="68" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="var(--muted)">WHERE type = "airline"</text><text x="118" y="82" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="var(--muted)">LIMIT 10;</text><rect x="300" y="44" width="76" height="40" rx="5" fill="var(--accent-soft)" stroke="var(--accent-line)"/><text x="338" y="60" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--accent)" font-weight="600">4,455</text><text x="338" y="73" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--muted)">installs</text></svg>`,
+ contact:()=>`<div class="vbody"><div class="vt">Reach him</div>${[['Email','tyagiaayush5@gmail.com'],['LinkedIn','aayush-tyagi'],['GitHub','AayushTyagi1']].map(([a,b])=>`<div style="display:flex;gap:9px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)"><span style="font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);width:58px">${a}</span><span style="font-size:12.5px;font-family:var(--mono)">${b}</span></div>`).join('')}</div>`
+};
+
+const CHIPS=[['Me',"Who is Aayush and what does he do?"],['Work',"What's the MCP Server?"],['Skills',"What's his stack?"],['Hardest',"What's the hardest problem he's solved?"],['Security',"Is he good at security?"],['Hire',"Why should we hire him?"]];
+/* ── Paste your Cloudflare Worker URL here ──────────────────────────────── */
+const API="";
+/* ───────────────────────────────────────────────────────────────────────── */
+let hist=[],busy=false;
+const log=$('log');
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(t){return esc(t).split(/\n\n+/).map(p=>'<p>'+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>').join('');}
+function chips(){const c=$('chips');c.innerHTML='';CHIPS.forEach(([l,q])=>{const b=document.createElement('button');b.className='cp';b.textContent=l;b.onclick=()=>ask(q);c.appendChild(b);});}
+chips();
+
+async function ask(q){
+  if(busy||!q.trim())return;busy=true;$('go').disabled=true;
+  log.classList.add('on');
+  const row=document.createElement('div');row.className='m-row';
+  row.innerHTML='<div class="me">'+esc(q)+'</div><div class="ai"><span class="dots"><span></span><span></span><span></span></span></div>';
+  log.appendChild(row);const box=row.querySelector('.ai');
+  log.scrollTop=log.scrollHeight;$('q').value='';$('q').style.height='auto';
+  if(!API){box.innerHTML=fmt("The chat isn't wired up yet. Set API at the top of this file to your Worker URL. In the meantime everything about my work is below, or email me at tyagiaayush5@gmail.com.");busy=false;$('go').disabled=false;return;}
+  try{
+    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:q,history:hist.slice(-6)})});
+    if(!res.ok)throw new Error('http '+res.status);
+    const rd=res.body.getReader(),dec=new TextDecoder();let buf='',raw='';
+    for(;;){const {done,value}=await rd.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});
+      const lines=buf.split('\n');buf=lines.pop();
+      for(const ln of lines){
+        if(!ln.startsWith('data:'))continue;
+        const d=ln.slice(5).trim();
+        if(!d||d==='[DONE]')continue;
+        let p;try{p=JSON.parse(d);}catch(_){continue;}
+        const t=p.choices&&p.choices[0]&&p.choices[0].delta&&p.choices[0].delta.content;
+        if(t){raw+=t;box.innerHTML=fmt(raw.replace(/\[\[v:\w+\]\]/g,'').trim());log.scrollTop=log.scrollHeight;}
+      }
+    }
+    const m=raw.match(/\[\[v:(\w+)\]\]/),bodyTxt=raw.replace(/\[\[v:\w+\]\]/g,'').trim();
+    box.innerHTML=fmt(bodyTxt||"I didn't catch that — try again?");
+    if(m&&VIS[m[1]]){const v=document.createElement('div');v.className='vis';v.innerHTML=VIS[m[1]]();box.appendChild(v);}
+    hist.push({role:'user',content:q},{role:'assistant',content:bodyTxt});
+    log.scrollTop=log.scrollHeight;
+  }catch(e){box.innerHTML=fmt("That didn't go through. Try again in a moment, or email tyagiaayush5@gmail.com.");}
+  busy=false;$('go').disabled=false;
+}
+$('go').onclick=()=>ask($('q').value);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('q').value);}});
+$('q').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,92)+'px';});
+</script>
+</body>
+</html>
