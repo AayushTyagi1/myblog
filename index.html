@@ -374,6 +374,14 @@ const QA=[
   k:['research','paper','papers','publication','publications','published','springer','journal','conference'],
   a:"Two publications.\n\n**Modeling the Directions and Volume of Trade Flows in Global Crises** — Springer, 2021. **Performance Analysis of Imputation Methods on Air Quality Dataset** — SMARTCOM, 2020. Both are linked under Research further down this page."},
 
+ {id:'enterprise', v:'mcp',
+  k:['enterprise','enterprise edition','enterprise project','ee','paid tier','commercial','production ready','ga','general availability','1.0','release','releases','shipping','ship'],
+  a:"The **Enterprise Edition of the Couchbase MCP Server**. I took it from early prototype to 1.0 GA and then to Enterprise across five public releases.\n\nEnterprise is where the hard parts live: OAuth 2.0 remote authentication with an external IdP, role-to-action mapping held in-server so authorization stays portable, deny-by-default read-only mode, per-tool disabling, elicitation before destructive operations, and a middleware observability layer giving correlation-ID tracing and per-call metrics across self-hosted and managed deployments.\n\nThat's the difference between a working integration and one an enterprise will actually put in front of its data."},
+
+ {id:'scale', v:'stats',
+  k:['scale','large scale','big scale','high scale','scalability','scalable','traffic','load','throughput','performance','concurrent','users','volume','distributed systems','production'],
+  a:"Worth being precise rather than impressive here.\n\nMy work is **infrastructure other people run at scale**, not a single high-traffic service I operated myself. The MCP Server ships to anyone running Couchbase, enterprise deployments included — 12,000+ Docker pulls and 1,200+ PyPI installs a month — so the pressure is on correctness, security and backwards compatibility rather than my own throughput numbers. Couchbase itself is distributed, and the connector and tooling layer has to behave across cluster topologies, self-hosted and managed.\n\nThe closest to classic scale work is Kickdrum, where I built a multi-tenant hotel booking engine handling real-time rates, availability and reservation updates across tenants.\n\nHappy to go into specifics — ask me properly at **tyagiaayush5@gmail.com**."},
+
  {id:'hire', v:'contact',
   k:['hire','hiring','why should','recruit','fit','good candidate','value','strength','strengths','looking for','opportunity','job'],
   a:"The honest pitch: I ship things people actually install, and I own them past the demo.\n\nThe MCP Server went prototype to GA to Enterprise under me — five releases, 65 tools, security hardening, observability, automated publishing. That's the full arc, not a prototype handed off. If you're building connectors, integrations or developer-facing infrastructure, that's the shape of the work I'm good at.\n\nEasiest next step is email: **tyagiaayush5@gmail.com**"},
@@ -395,7 +403,7 @@ const QA=[
   a:"Some, though it isn't where I specialise.\n\nI worked on Capella's Eventing and Query Workbench UIs, and set up **Module Federation** so micro-frontend components could be shared across teams rather than reimplemented. The VS Code extension is TypeScript throughout. This site is hand-written HTML and CSS — no framework."}
 ];
 
-const CHIPS=[['Me','me'],['MCP Server','mcp'],['Security','security'],['Hardest','hardest'],['Stack','stack'],['Experience','exp'],['Why hire','hire'],['Contact','contact']];
+const CHIPS=[['Me','me'],['MCP Server','mcp'],['Enterprise','enterprise'],['Scale','scale'],['Security','security'],['Hardest','hardest'],['Stack','stack'],['Experience','exp'],['Why hire','hire'],['Contact','contact']];
 
 const STOP=new Set('the a an is are was were do does did you your my his he him i me of to in on at for and or with about tell can what how why who when which there their it its that this have has had been s t'.split(' '));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9+#.\s]/g,' ').replace(/\s+/g,' ').trim();
@@ -422,7 +430,7 @@ function best(q){
 
 const MISS="I don't have a written answer for that one — I'd rather say so than guess.\n\nEmail me at **tyagiaayush5@gmail.com** and I'll answer properly. The buttons below cover the questions I get asked most.";
 
-let busy=false;
+let busy=false,skip=false;
 const log=$('log');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>esc(t).split(/\n\n+/).map(p=>'<p>'+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>').join('');
@@ -431,6 +439,7 @@ function reveal(box,text,done){
   if(RM){box.innerHTML=fmt(text);done();return;}
   const words=text.split(' ');let i=0;
   (function step(){
+    if(skip){box.innerHTML=fmt(text);log.scrollTop=log.scrollHeight;done();return;}
     i=Math.min(i+2,words.length);
     box.innerHTML=fmt(words.slice(0,i).join(' '));
     log.scrollTop=log.scrollHeight;
@@ -439,8 +448,10 @@ function reveal(box,text,done){
 }
 
 function answer(q,forcedId){
-  if(busy||!q.trim())return;
-  busy=true;$('go').disabled=true;
+  if(!q.trim())return;
+  // A new question while one is still revealing: finish that one at once, then take this.
+  if(busy){skip=true;setTimeout(()=>answer(q,forcedId),24);return;}
+  skip=false;busy=true;$('go').disabled=true;
   log.classList.add('on');
   const row=document.createElement('div');row.className='m-row';
   row.innerHTML='<div class="me"></div><div class="ai"><span class="dots"><span></span><span></span><span></span></span></div>';
