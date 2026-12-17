@@ -180,10 +180,10 @@ body.anim .rv.in{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.
   </div>
 
   <div class="chatbox en" style="--d:.84s">
-    <div class="chead"><span class="d"></span><span class="t">Ask about my work</span><span class="m" id="cstat">Answers from my actual background</span></div>
+    <div class="chead"><span class="d"></span><span class="t">Ask about my work</span><span class="m" id="cstat">Hand-written answers &middot; instant</span></div>
     <div class="clog" id="log"></div>
     <div class="cin">
-      <textarea id="q" rows="1" placeholder="Ask me anything…" aria-label="Ask a question"></textarea>
+      <textarea id="q" rows="1" placeholder="Ask me anything — try &quot;what&#39;s the hardest thing you&#39;ve built?&quot;" aria-label="Ask a question"></textarea>
       <button class="go" id="go" aria-label="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
     <div class="chips" id="chips"></div>
@@ -235,6 +235,7 @@ body.anim .rv.in{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.
   <div class="socs" style="margin-top:24px">
     <a class="lnk" href="https://linkedin.com/in/aayush-tyagi-32a527190" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="lnk" href="https://github.com/AayushTyagi1" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="lnk" href="Aayush_CB_Resume.pdf" download>Download CV ↓</a>
     <button class="lnk" id="cpy2" type="button">tyagiaayush5@gmail.com</button>
   </div>
 </footer>
@@ -281,8 +282,12 @@ const h=t.map(s=>'<b>'+s+'</b><i>✦</i>').join('');$('mq1').innerHTML=h;$('mq2'
     .then(()=>{t.textContent='Copied ✓';setTimeout(()=>t.textContent=o,1500);})
     .catch(()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);});});});
 
-/* chat */
-
+/* ───────────────────────────────────────────────────────────────────────────
+   Ask about my work — no backend, no API, no keys, no quota.
+   Every answer below is hand-written. A typed question is scored against the
+   `k` keyword list of each entry and the best match above threshold wins.
+   To add an answer: append to QA. To add a chip: append to CHIPS.
+   ───────────────────────────────────────────────────────────────────────── */
 const VIS={
  mcp:()=>`<svg viewBox="0 0 400 118" role="img" aria-label="AI client to MCP Server to Couchbase"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0l7 3.5L0 7z" fill="var(--accent)"/></marker></defs>
   <rect x="12" y="38" width="94" height="42" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="59" y="56" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="var(--fg)">AI client</text><text x="59" y="69" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--muted)">Claude · Cursor</text>
@@ -297,60 +302,168 @@ const VIS={
   <div class="vstat"><div class="vn">1,200+</div><div class="vl">PyPI / month</div><div class="bar"><i style="width:22%"></i></div></div>
   <div class="vstat"><div class="vn">65</div><div class="vl">MCP tools</div><div class="bar"><i style="width:14%"></i></div></div></div></div>`,
  security:()=>`<div class="vbody"><div class="vt">Attack classes mitigated</div>${[['SQL injection','query concatenation'],['RBAC bypass','GRANT / REVOKE escalation'],['Supply chain','CI/CD exposure']].map(([a,b])=>`<div style="display:flex;gap:9px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)"><span style="color:var(--accent);font-family:var(--mono);font-size:11px">✓</span><span style="font-size:13px;font-weight:500">${a}</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto;text-align:right">${b}</span></div>`).join('')}</div>`,
- timeline:()=>`<div class="vbody"><div class="vt">Path</div>${[['SWE II · Couchbase','Feb 2025 →'],['SWE I · Couchbase','Jan 2023 – Jan 2025'],['Kickdrum','Jan 2022 – Nov 2022'],['B.Tech CSE · 9.6','2018 – 2022']].map((r,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="width:9px;height:9px;border-radius:50%;border:2px solid ${i?'var(--line)':'var(--accent)'};flex-shrink:0"></span><span style="font-size:13px;font-weight:${i?400:600}">${r[0]}</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto">${r[1]}</span></div>`).join('')}</div>`,
+ timeline:()=>`<div class="vbody"><div class="vt">My path</div>${[['SWE II · Couchbase','Feb 2025 →'],['SWE I · Couchbase','Jan 2023 – Jan 2025'],['Kickdrum','Jan 2022 – Nov 2022'],['B.Tech CSE · 9.6','2018 – 2022']].map((r,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="width:9px;height:9px;border-radius:50%;border:2px solid ${i?'var(--line)':'var(--accent)'};flex-shrink:0"></span><span style="font-size:13px;font-weight:${i?400:600}">${r[0]}</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto">${r[1]}</span></div>`).join('')}</div>`,
  stack:()=>`<div class="vbody"><div class="vt">Stack</div>${[['Languages',['Python','Java','TypeScript']],['Data',['Couchbase','MongoDB','DynamoDB']],['Infra',['AWS','Terraform','Docker']],['AI',['MCP','Spring AI','Haystack']]].map(([l,t])=>`<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:7px"><span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:66px">${l}</span>${t.map(s=>`<span class="tg">${s}</span>`).join('')}</div>`).join('')}</div>`,
  papers:()=>`<div class="vbody"><div class="vt">Publications</div><div style="padding:7px 0"><div style="font-size:12.5px;font-weight:500;line-height:1.45">Modeling the Directions and Volume of Trade Flows in Global Crises</div><div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px">Springer · 2021</div></div><div style="padding:7px 0;border-top:1px solid var(--line)"><div style="font-size:12.5px;font-weight:500;line-height:1.45">Performance Analysis of Imputation Methods on Air Quality Dataset</div><div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px">SMARTCOM · 2020</div></div></div>`,
  vscode:()=>`<svg viewBox="0 0 400 108" role="img" aria-label="VS Code extension"><rect x="14" y="14" width="372" height="80" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="14" y="14" width="372" height="20" rx="8" fill="var(--surface-2)"/><rect x="14" y="26" width="372" height="8" fill="var(--surface-2)"/><circle cx="28" cy="24" r="3.2" fill="var(--accent)" opacity=".7"/><circle cx="39" cy="24" r="3.2" fill="var(--line)"/><circle cx="50" cy="24" r="3.2" fill="var(--line)"/><rect x="22" y="42" width="84" height="44" rx="5" fill="var(--surface-2)"/>${['Buckets','Scopes','Collections'].map((t,i)=>`<text x="30" y="${55+i*13}" font-family="IBM Plex Mono,monospace" font-size="8" fill="var(--muted)">▸ ${t}</text>`).join('')}<text x="118" y="54" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="var(--accent)">SELECT * FROM \`travel\`</text><text x="118" y="68" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="var(--muted)">WHERE type = "airline"</text><text x="118" y="82" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="var(--muted)">LIMIT 10;</text><rect x="300" y="44" width="76" height="40" rx="5" fill="var(--accent-soft)" stroke="var(--accent-line)"/><text x="338" y="60" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="var(--accent)" font-weight="600">4,455</text><text x="338" y="73" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--muted)">installs</text></svg>`,
- contact:()=>`<div class="vbody"><div class="vt">Reach him</div>${[['Email','tyagiaayush5@gmail.com'],['LinkedIn','aayush-tyagi'],['GitHub','AayushTyagi1']].map(([a,b])=>`<div style="display:flex;gap:9px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)"><span style="font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);width:58px">${a}</span><span style="font-size:12.5px;font-family:var(--mono)">${b}</span></div>`).join('')}</div>`
+ contact:()=>`<div class="vbody"><div class="vt">Get in touch</div>${[['Email','tyagiaayush5@gmail.com'],['LinkedIn','aayush-tyagi'],['GitHub','AayushTyagi1']].map(([a,b])=>`<div style="display:flex;gap:9px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)"><span style="font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);width:58px">${a}</span><span style="font-size:12.5px;font-family:var(--mono)">${b}</span></div>`).join('')}</div>`
 };
 
-const CHIPS=[['Me',"Who is Aayush and what does he do?"],['Work',"What's the MCP Server?"],['Skills',"What's his stack?"],['Hardest',"What's the hardest problem he's solved?"],['Security',"Is he good at security?"],['Hire',"Why should we hire him?"]];
-/* ── Paste your Cloudflare Worker URL here ──────────────────────────────── */
-const API="";
-/* ───────────────────────────────────────────────────────────────────────── */
-let hist=[],busy=false;
-const log=$('log');
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function fmt(t){return esc(t).split(/\n\n+/).map(p=>'<p>'+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>').join('');}
-function chips(){const c=$('chips');c.innerHTML='';CHIPS.forEach(([l,q])=>{const b=document.createElement('button');b.className='cp';b.textContent=l;b.onclick=()=>ask(q);c.appendChild(b);});}
-chips();
+const QA=[
+ {id:'me', v:'timeline',
+  k:['who are you','about you','yourself','introduce','what do you do','what you do','do you do','your role','your job','work on','working on','day to day','summary','background','bio','hello','hey'],
+  a:"I'm a Software Engineer II at Couchbase in Bengaluru, about four years in. I work at the boundary between a database and everything that wants to talk to it — connectors, developer tooling, and lately the AI interfaces built on top.\n\nMost of my time goes to the **Couchbase MCP Server**, which I took from prototype to 1.0 GA and Enterprise Edition."},
 
-async function ask(q){
-  if(busy||!q.trim())return;busy=true;$('go').disabled=true;
-  log.classList.add('on');
-  const row=document.createElement('div');row.className='m-row';
-  row.innerHTML='<div class="me">'+esc(q)+'</div><div class="ai"><span class="dots"><span></span><span></span><span></span></span></div>';
-  log.appendChild(row);const box=row.querySelector('.ai');
-  log.scrollTop=log.scrollHeight;$('q').value='';$('q').style.height='auto';
-  if(!API){box.innerHTML=fmt("The chat isn't wired up yet. Set API at the top of this file to your Worker URL. In the meantime everything about my work is below, or email me at tyagiaayush5@gmail.com.");busy=false;$('go').disabled=false;return;}
-  try{
-    const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({question:q,history:hist.slice(-6)})});
-    if(!res.ok)throw new Error('http '+res.status);
-    const rd=res.body.getReader(),dec=new TextDecoder();let buf='',raw='';
-    for(;;){const {done,value}=await rd.read();if(done)break;
-      buf+=dec.decode(value,{stream:true});
-      const lines=buf.split('\n');buf=lines.pop();
-      for(const ln of lines){
-        if(!ln.startsWith('data:'))continue;
-        const d=ln.slice(5).trim();
-        if(!d||d==='[DONE]')continue;
-        let p;try{p=JSON.parse(d);}catch(_){continue;}
-        const t=p.choices&&p.choices[0]&&p.choices[0].delta&&p.choices[0].delta.content;
-        if(t){raw+=t;box.innerHTML=fmt(raw.replace(/\[\[v:\w+\]\]/g,'').trim());log.scrollTop=log.scrollHeight;}
+ {id:'mcp', v:'mcp',
+  k:['mcp','mcp server','model context protocol','flagship','main project','biggest project','couchbase mcp','what is mcp'],
+  a:"The **Couchbase MCP Server** is the official bridge that lets AI assistants — Claude, Cursor, VS Code, any MCP client — work directly with Couchbase.\n\nI owned it end to end: early prototype through 1.0 GA and Enterprise Edition, five public releases, 65 tools. It publishes to PyPI, Docker Hub and the public MCP Registry with the release automated end to end. Around 12,000 Docker pulls and 1,200 PyPI installs a month."},
+
+ {id:'auth', v:'mcp',
+  k:['oauth','auth','authentication','authorization','rbac','permissions','identity','jwt','stytch','sso'],
+  a:"I built OAuth 2.0 remote authentication into the MCP Server with FastMCP and Stytch — JWT, dynamic client registration, the usual pieces.\n\nThe decision I'd defend in an interview: I kept **role-to-action mapping inside the server** rather than pushing it into the identity provider. It's a bit more code, but authorization stays portable instead of welded to one vendor. On top of that there's deny-by-default read-only mode, per-tool disabling, and elicitation before anything destructive."},
+
+ {id:'security', v:'security',
+  k:['security','secure','vulnerability','vulnerabilities','injection','sql injection','hardening','exploit','escalation','pentest','cve'],
+  a:"I hardened the MCP Server against three classes and closed every critical and high finding.\n\nThe interesting one was an **RBAC bypass through GRANT/REVOKE**: a read-only caller could issue a GRANT and escalate, because the permission layer was checking *which tool* was called rather than what that tool could actually execute. The other two were SQL injection via query concatenation and CI/CD supply-chain exposure."},
+
+ {id:'hardest', v:'security',
+  k:['hardest','hard','difficult','challenge','challenging','proud','best work','toughest','tricky','interesting problem'],
+  a:"The RBAC bypass, because the bug wasn't in the code so much as in the model.\n\nThe permission layer gated on *which tool* was invoked, which looks correct until you notice a read-only caller can ask a query tool to run a GRANT. The fix meant rethinking the boundary — gate on **what a call can actually do**, not on its name. That's the kind of mistake that passes every test you thought to write."},
+
+ {id:'testing', v:'mcp',
+  k:['test','testing','tests','qa','accuracy','evaluation','eval','llm testing','quality'],
+  a:"I built an **LLM accuracy testing framework** for the MCP Server, and it covers a gap I hadn't seen addressed.\n\nUnit and integration tests confirm a tool works when it's called correctly. They say nothing about whether the model calls the right tool with the right arguments in the first place. This runs that check against a live cluster — the failure mode neither layer catches."},
+
+ {id:'vscode', v:'vscode',
+  k:['vscode','vs code','extension','ide','plugin','editor','marketplace','workbench','notebook'],
+  a:"I built the **Couchbase VS Code extension** from scratch — cluster connection, bucket/scope/collection management, Query Workbench, Query Notebook, Full Text Search, a QuickStart sample app. It's at 4,455 installs.\n\nIn 3.x I embedded the MCP Server and pinned its version, so an upstream release can't silently change the tool surface of an extension someone already has installed. I also automated the release pipeline and fixed the Windows and macOS CI builds."},
+
+ {id:'ai', v:'stack',
+  k:['ai','llm','genai','rag','vector','embedding','semantic','spring ai','haystack','assistant','chatbot','retrieval'],
+  a:"Most of my recent work is AI infrastructure rather than model work.\n\nThe MCP Server is the big one. Beyond it I built **Couchbase Assistant**, an LLM-backed Slack agent for support and field teams on Couchbase Vector Search integrated into Spring AI, plus a Haystack integration and a Chat-with-PDF app covering ingestion, embedding and semantic search."},
+
+ {id:'data', v:'stack',
+  k:['pipeline','pipelines','ingestion','etl','migration','mongodb','dynamodb','hugging face','edge','sync','integration'],
+  a:"I've built ingestion pipelines moving data from **MongoDB, DynamoDB and Hugging Face** into Couchbase, handling schema mapping and validation between source and target models.\n\nSeparately there's Couchbase Edge Server — a lightweight server for resource-constrained edge environments with cloud-to-edge sync, plus an offline-first flight booking reference app on top of it."},
+
+ {id:'infra', v:'stack',
+  k:['aws','cloud','terraform','infrastructure','devops','ci','cd','github actions','iac','docker','deployment','oidc'],
+  a:"I run our AWS infrastructure in **Terraform** — reusable modules, S3 and DynamoDB remote state with locking, and GitHub Actions that run plan on PR and apply on merge.\n\nAuthentication there is OIDC rather than static credentials, which means no long-lived AWS keys sitting in repository secrets."},
+
+ {id:'stack', v:'stack',
+  k:['stack','skills','technologies','tech','languages','language','tools','know','python','java','typescript','what can you'],
+  a:"**Python, Java and TypeScript** day to day.\n\nData: Couchbase, MongoDB, DynamoDB, Vector Search. Infrastructure: AWS, Terraform, Docker, GitHub Actions, OAuth 2.0. AI: MCP, FastMCP, Spring AI, Haystack."},
+
+ {id:'exp', v:'timeline',
+  k:['experience','years','how long','career','history','worked','previous','past','timeline','kickdrum','when did you'],
+  a:"Four years. Software Engineer II at Couchbase since February 2025, Software Engineer I there from January 2023.\n\nBefore that I was at **Kickdrum** through 2022, where I started as an intern and built a multi-tenant hotel booking engine with real-time rates, availability and reservation updates, plus an advertising analytics dashboard."},
+
+ {id:'edu', v:'papers',
+  k:['education','degree','study','studied','college','university','btech','b.tech','cgpa','gpa','school','graduate','academic'],
+  a:"**B.Tech in Computer Science, 2018–2022, CGPA 9.6/10.**\n\nI published twice during it: a paper on modelling trade flows in global crises with Springer in 2021, and one on imputation methods for air quality data at SMARTCOM 2020."},
+
+ {id:'papers', v:'papers',
+  k:['research','paper','papers','publication','publications','published','springer','journal','conference'],
+  a:"Two publications.\n\n**Modeling the Directions and Volume of Trade Flows in Global Crises** — Springer, 2021. **Performance Analysis of Imputation Methods on Air Quality Dataset** — SMARTCOM, 2020. Both are linked under Research further down this page."},
+
+ {id:'hire', v:'contact',
+  k:['hire','hiring','why should','recruit','fit','good candidate','value','strength','strengths','looking for','opportunity','job'],
+  a:"The honest pitch: I ship things people actually install, and I own them past the demo.\n\nThe MCP Server went prototype to GA to Enterprise under me — five releases, 65 tools, security hardening, observability, automated publishing. That's the full arc, not a prototype handed off. If you're building connectors, integrations or developer-facing infrastructure, that's the shape of the work I'm good at.\n\nEasiest next step is email: **tyagiaayush5@gmail.com**"},
+
+ {id:'contact', v:'contact',
+  k:['contact','email','reach','get in touch','talk','connect','linkedin','github','cv','resume','available','message'],
+  a:"**tyagiaayush5@gmail.com** is the fastest route — I read everything.\n\nLinkedIn and GitHub are linked at the top and bottom of this page, and my CV is downloadable from the footer."},
+
+ {id:'loc', v:'contact',
+  k:['where','location','based','city','bengaluru','bangalore','india','remote','relocate','timezone'],
+  a:"Bengaluru, India.\n\nI'm open to conversations about remote and relocation — worth asking rather than assuming either way."},
+
+ {id:'couchbase', v:'mcp',
+  k:['couchbase','database','nosql','distributed','n1ql','sql++','query','cluster'],
+  a:"Couchbase is a distributed NoSQL database, and I've spent four years on the layer around it rather than inside the engine itself.\n\nThat means the connectors that move data in, the tooling developers use to work with it — the VS Code extension, Query Workbench, Capella Eventing — and now the **MCP Server** that lets AI assistants query it directly."},
+
+ {id:'frontend', v:'stack',
+  k:['frontend','front end','ui','react','micro frontend','module federation','web','css','javascript'],
+  a:"Some, though it isn't where I specialise.\n\nI worked on Capella's Eventing and Query Workbench UIs, and set up **Module Federation** so micro-frontend components could be shared across teams rather than reimplemented. The VS Code extension is TypeScript throughout. This site is hand-written HTML and CSS — no framework."}
+];
+
+const CHIPS=[['Me','me'],['MCP Server','mcp'],['Security','security'],['Hardest','hardest'],['Stack','stack'],['Experience','exp'],['Why hire','hire'],['Contact','contact']];
+
+const STOP=new Set('the a an is are was were do does did you your my his he him i me of to in on at for and or with about tell can what how why who when which there their it its that this have has had been s t'.split(' '));
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9+#.\s]/g,' ').replace(/\s+/g,' ').trim();
+
+function best(q){
+  const qn=' '+norm(q)+' ';
+  if(!qn.trim())return null;
+  const toks=qn.trim().split(' ').filter(t=>t&&!STOP.has(t));
+  let top=null,hi=0;
+  for(const item of QA){
+    let sc=0;
+    for(const key of item.k){
+      const kn=norm(key);
+      if(kn.includes(' ')){ if(qn.includes(kn)) sc+=4; }
+      else for(const t of toks){
+        if(t===kn) sc+=3;
+        else if(t.length>4&&kn.length>4&&(t.startsWith(kn)||kn.startsWith(t))) sc+=1;
       }
     }
-    const m=raw.match(/\[\[v:(\w+)\]\]/),bodyTxt=raw.replace(/\[\[v:\w+\]\]/g,'').trim();
-    box.innerHTML=fmt(bodyTxt||"I didn't catch that — try again?");
-    if(m&&VIS[m[1]]){const v=document.createElement('div');v.className='vis';v.innerHTML=VIS[m[1]]();box.appendChild(v);}
-    hist.push({role:'user',content:q},{role:'assistant',content:bodyTxt});
-    log.scrollTop=log.scrollHeight;
-  }catch(e){box.innerHTML=fmt("That didn't go through. Try again in a moment, or email tyagiaayush5@gmail.com.");}
-  busy=false;$('go').disabled=false;
+    if(sc>hi){hi=sc;top=item;}
+  }
+  return hi>=3?top:null;
 }
-$('go').onclick=()=>ask($('q').value);
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('q').value);}});
+
+const MISS="I don't have a written answer for that one — I'd rather say so than guess.\n\nEmail me at **tyagiaayush5@gmail.com** and I'll answer properly. The buttons below cover the questions I get asked most.";
+
+let busy=false;
+const log=$('log');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).split(/\n\n+/).map(p=>'<p>'+p.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>').join('');
+
+function reveal(box,text,done){
+  if(RM){box.innerHTML=fmt(text);done();return;}
+  const words=text.split(' ');let i=0;
+  (function step(){
+    i=Math.min(i+2,words.length);
+    box.innerHTML=fmt(words.slice(0,i).join(' '));
+    log.scrollTop=log.scrollHeight;
+    if(i<words.length)setTimeout(step,16);else done();
+  })();
+}
+
+function answer(q,forcedId){
+  if(busy||!q.trim())return;
+  busy=true;$('go').disabled=true;
+  log.classList.add('on');
+  const row=document.createElement('div');row.className='m-row';
+  row.innerHTML='<div class="me"></div><div class="ai"><span class="dots"><span></span><span></span><span></span></span></div>';
+  row.querySelector('.me').textContent=q;
+  log.appendChild(row);
+  const box=row.querySelector('.ai');
+  log.scrollTop=log.scrollHeight;
+  $('q').value='';$('q').style.height='auto';
+
+  const hit=forcedId?QA.find(x=>x.id===forcedId):best(q);
+  setTimeout(()=>{
+    reveal(box,hit?hit.a:MISS,()=>{
+      if(hit&&hit.v&&VIS[hit.v]){
+        const v=document.createElement('div');v.className='vis';v.innerHTML=VIS[hit.v]();box.appendChild(v);
+      }
+      log.scrollTop=log.scrollHeight;
+      busy=false;$('go').disabled=false;
+    });
+  },RM?0:180);
+}
+
+(function(){const c=$('chips');CHIPS.forEach(([label,id])=>{
+  const b=document.createElement('button');b.className='cp';b.type='button';b.textContent=label;
+  b.onclick=()=>answer(label==='Me'?'Who are you?':label,id);
+  c.appendChild(b);});})();
+
+$('go').onclick=()=>answer($('q').value);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();answer($('q').value);}});
 $('q').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,92)+'px';});
+
 </script>
+
 </body>
 </html>
